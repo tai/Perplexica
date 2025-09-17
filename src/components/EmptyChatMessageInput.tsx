@@ -12,6 +12,8 @@ const EmptyChatMessageInput = () => {
   /* const [copilotEnabled, setCopilotEnabled] = useState(false); */
   const [message, setMessage] = useState('');
 
+  const [isComposing, setIsComposing] = useState(false);
+
   const inputRef = useRef<HTMLTextAreaElement | null>(null);
 
   useEffect(() => {
@@ -46,7 +48,7 @@ const EmptyChatMessageInput = () => {
         setMessage('');
       }}
       onKeyDown={(e) => {
-        if (e.key === 'Enter' && !e.shiftKey) {
+        if (e.key === 'Enter' && !e.shiftKey && !isComposing) {
           e.preventDefault();
           sendMessage(message);
           setMessage('');
@@ -59,6 +61,8 @@ const EmptyChatMessageInput = () => {
           ref={inputRef}
           value={message}
           onChange={(e) => setMessage(e.target.value)}
+          onCompositionStart={() => setIsComposing(true)}
+          onCompositionEnd={() => setIsComposing(false)}
           minRows={2}
           className="bg-transparent placeholder:text-black/50 dark:placeholder:text-white/50 text-sm text-black dark:text-white resize-none focus:outline-none w-full max-h-24 lg:max-h-36 xl:max-h-48"
           placeholder="Ask anything..."
